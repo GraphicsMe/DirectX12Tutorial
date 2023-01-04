@@ -123,10 +123,15 @@ SceneNode* FGLTFLoader::LoadNode(SceneNode* Parent, const tinygltf::Node& TinyNo
 	{
 		Node->Rotation = FQuaternion::MakeQuaternion(TinyNode.rotation.data());
 	}
+	if (TinyNode.matrix.size() == 16)
+	{
+		//@todo
+	}
 
 	for (size_t i = 0; i < TinyNode.children.size(); ++i)
 	{
-		LoadNode(Node, TinyModel.nodes[TinyNode.children[i]], TinyModel, Materials);
+		SceneNode* Child = LoadNode(Node, TinyModel.nodes[TinyNode.children[i]], TinyModel, Materials);
+		Node->AddChild(Child);
 	}
 	return Node;
 }

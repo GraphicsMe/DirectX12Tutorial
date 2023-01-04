@@ -59,11 +59,18 @@ MeshData* SceneNode::GetFirstMeshData()
 void SceneNode::PostLoad()
 {
 	UpdateTransform();
+	for (size_t i = 0; i < Children.size(); ++i)
+	{
+		Children[i]->PostLoad();
+	}
 }
 
 void SceneNode::CollectMeshList(std::vector<MeshNode*>& MeshList)
 {
-	
+	for (size_t i = 0; i < Children.size(); ++i)
+	{
+		Children[i]->CollectMeshList(MeshList);
+	}
 }
 
 MeshNode::MeshNode(MeshData* MData)
@@ -91,10 +98,7 @@ void MeshNode::PostLoad()
 void MeshNode::CollectMeshList(std::vector<MeshNode*>& MeshList)
 {
 	MeshList.push_back(this);
-	for (size_t i = 0; i < Children.size(); ++i)
-	{
-		Children[i]->CollectMeshList(MeshList);
-	}
+	SceneNode::CollectMeshList(MeshList);
 }
 
 Scene::Scene()

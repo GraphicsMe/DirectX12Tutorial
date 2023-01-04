@@ -41,7 +41,8 @@ public:
 	{
 		SetupRootSignature();
 
-		m_Scene = FGLTFLoader::LoadFromFile("../Resources/gltf2.0/DamagedHelmet/glTF/DamagedHelmet.gltf");
+		//m_Scene = FGLTFLoader::LoadFromFile("../Resources/gltf2.0/DamagedHelmet/glTF/DamagedHelmet.gltf");
+		m_Scene = FGLTFLoader::LoadFromFile("../Resources/gltf2.0/Box/glTF/Box.gltf");
 
 		SetupMesh();
 		SetupShaders();
