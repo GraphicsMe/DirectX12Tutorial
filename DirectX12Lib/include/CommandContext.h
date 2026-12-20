@@ -112,9 +112,12 @@ public:
 		UINT StartVertexLocation = 0, UINT StartInstanceLocation = 0);
 	void DrawIndexedInstanced(UINT IndexCountPerInstance, UINT InstanceCount, UINT StartIndexLocation,
 		INT BaseVertexLocation, UINT StartInstanceLocation);
+	void ExecuteIndirect(ID3D12CommandSignature* Signature, UINT MaxCommandCount,
+		ID3D12Resource* Arguments, UINT64 Offset = 0, ID3D12Resource* Count = nullptr, UINT64 CountOffset = 0);
 
 protected:
 	void BindDescriptorHeaps();
+	void PrepareDraw();
 
 protected:
 	std::wstring m_ID;

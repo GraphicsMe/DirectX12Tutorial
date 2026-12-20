@@ -56,9 +56,9 @@ ComPtr<IDXGISwapChain3> RenderWindow::CreateSwapChain(HWND hwnd, IDXGIFactory4* 
 	return swapchain3;
 }
 
-UINT RenderWindow::Present()
+UINT RenderWindow::Present(bool VSync)
 {
-	m_swapChain->Present(1, 0);
+	ThrowIfFailed(m_swapChain->Present(VSync ? 1 : 0, 0));
 	m_frameIndex = m_swapChain->GetCurrentBackBufferIndex();
 	return m_frameIndex;
 }

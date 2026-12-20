@@ -1,0 +1,63 @@
+***Adapter: Intel(R) UHD Graphics 630: 0.125G
+***Adapter: NVIDIA Quadro P1000: 3.91016G
+frame=1 mode=CPU scene=0 cull=1 total=8 reset=-1 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=2 mode=GPU scene=0 cull=0 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=3 mode=GPU scene=0 cull=1 total=8 reset=0 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=4 mode=GPU scene=2 cull=1 total=8 reset=0 args=[144,0,0,0,0] ids= PASS
+frame=5 mode=GPU scene=1 cull=1 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=6 mode=GPU scene=3 cull=1 total=65 reset=0 args=[144,65,0,0,0] ids= PASS
+frame=7 mode=GPU scene=3 cull=1 total=16384 reset=0 args=[144,598,0,0,0] ids= PASS
+frame=8 mode=GPU scene=3 cull=1 total=65536 reset=0 args=[144,598,0,0,0] ids= PASS
+frame=9 mode=GPU scene=3 cull=0 total=65536 reset=0 args=[144,65536,0,0,0] ids= PASS
+frame=10 mode=GPU scene=3 cull=1 total=65536 reset=0 args=[144,598,0,0,0] ids= PASS
+frame=11 mode=CPU scene=0 cull=1 total=8 reset=-1 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=12 mode=GPU scene=0 cull=0 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=13 mode=GPU scene=0 cull=1 total=8 reset=0 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=14 mode=GPU scene=2 cull=1 total=8 reset=0 args=[144,0,0,0,0] ids= PASS
+frame=15 mode=GPU scene=1 cull=1 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=16 mode=GPU scene=3 cull=1 total=65 reset=0 args=[144,65,0,0,0] ids= PASS
+frame=17 mode=GPU scene=3 cull=1 total=16384 reset=0 args=[144,3987,0,0,0] ids= PASS
+frame=18 mode=GPU scene=3 cull=1 total=65536 reset=0 args=[144,5033,0,0,0] ids= PASS
+frame=19 mode=GPU scene=3 cull=0 total=65536 reset=0 args=[144,65536,0,0,0] ids= PASS
+frame=20 mode=GPU scene=3 cull=1 total=65536 reset=0 args=[144,65536,0,0,0] ids= PASS
+frame=21 mode=CPU scene=0 cull=1 total=8 reset=-1 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=22 mode=GPU scene=0 cull=0 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=23 mode=GPU scene=0 cull=1 total=8 reset=0 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=24 mode=GPU scene=2 cull=1 total=8 reset=0 args=[144,0,0,0,0] ids= PASS
+frame=25 mode=GPU scene=1 cull=1 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=26 mode=GPU scene=3 cull=1 total=65 reset=0 args=[144,65,0,0,0] ids= PASS
+frame=27 mode=GPU scene=3 cull=1 total=16384 reset=0 args=[144,3987,0,0,0] ids= PASS
+frame=28 mode=GPU scene=3 cull=1 total=1000000 reset=0 args=[144,5033,0,0,0] ids= PASS
+frame=29 mode=GPU scene=3 cull=0 total=1000000 reset=0 args=[144,1000000,0,0,0] ids= PASS
+frame=30 mode=GPU scene=3 cull=1 total=1000000 reset=0 args=[144,1000000,0,0,0] ids= PASS
+frame=31 mode=CPU scene=0 cull=1 total=8 reset=-1 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=32 mode=GPU scene=0 cull=0 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=33 mode=GPU scene=0 cull=1 total=8 reset=0 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=34 mode=GPU scene=2 cull=1 total=8 reset=0 args=[144,0,0,0,0] ids= PASS
+frame=35 mode=GPU scene=1 cull=1 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=36 mode=GPU scene=3 cull=1 total=65 reset=0 args=[144,65,0,0,0] ids= PASS
+frame=37 mode=GPU scene=3 cull=1 total=16384 reset=0 args=[144,3987,0,0,0] ids= PASS
+frame=38 mode=GPU scene=3 cull=1 total=1000000 reset=0 args=[144,5033,0,0,0] ids= PASS
+frame=39 mode=CPU scene=3 cull=0 total=1000000 reset=-1 args=[144,1000000,0,0,0] ids= PASS
+frame=40 mode=GPU scene=3 cull=1 total=1000000 reset=0 args=[144,5033,0,0,0] ids= PASS
+frame=41 mode=CPU scene=0 cull=1 total=8 reset=-1 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=42 mode=GPU scene=0 cull=0 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=43 mode=GPU scene=0 cull=1 total=8 reset=0 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=44 mode=GPU scene=2 cull=1 total=8 reset=0 args=[144,0,0,0,0] ids= PASS
+frame=45 mode=GPU scene=1 cull=1 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=46 mode=GPU scene=3 cull=1 total=65 reset=0 args=[144,44,0,0,0] ids= PASS
+frame=47 mode=GPU scene=3 cull=1 total=16384 reset=0 args=[144,96,0,0,0] ids= PASS
+frame=48 mode=GPU scene=3 cull=1 total=1000000 reset=0 args=[144,96,0,0,0] ids= PASS
+frame=49 mode=GPU scene=3 cull=0 total=1000000 reset=0 args=[144,1000000,0,0,0] ids= PASS
+frame=50 mode=GPU scene=3 cull=1 total=1000000 reset=0 args=[144,96,0,0,0] ids= PASS
+frame=51 mode=CPU scene=0 cull=1 total=8 reset=-1 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=52 mode=GPU scene=0 cull=0 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=53 mode=GPU scene=0 cull=1 total=8 reset=0 args=[144,3,0,0,0] ids= 1 4 6 vs[0]=1@(-4.0,0.0,9.0) vs[1]=4@(0.0,0.0,12.0) vs[2]=6@(4.0,0.0,8.0) PASS
+frame=54 mode=GPU scene=2 cull=1 total=8 reset=0 args=[144,0,0,0,0] ids= PASS
+frame=55 mode=GPU scene=1 cull=1 total=8 reset=0 args=[144,8,0,0,0] ids= 0 1 2 3 4 5 6 7 PASS
+frame=56 mode=GPU scene=3 cull=1 total=65 reset=0 args=[144,65,0,0,0] ids= PASS
+frame=57 mode=GPU scene=3 cull=1 total=16384 reset=0 args=[144,3987,0,0,0] ids= PASS
+frame=58 mode=GPU scene=3 cull=1 total=1000000 reset=0 args=[144,187332,0,0,0] ids= PASS
+frame=59 mode=GPU scene=3 cull=0 total=1000000 reset=0 args=[144,1000000,0,0,0] ids= PASS
+frame=60 mode=GPU scene=3 cull=1 total=1000000 reset=0 args=[144,187332,0,0,0] ids= PASS
+checked=60 PASS

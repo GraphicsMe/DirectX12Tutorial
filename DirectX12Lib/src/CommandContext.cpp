@@ -441,20 +441,30 @@ void FCommandContext::DrawIndexed(UINT IndexCount, UINT StartIndexLocation /*= 0
 	DrawIndexedInstanced(IndexCount, 1, StartIndexLocation, BaseVertexLocation, 0);
 }
 
-void FCommandContext::DrawInstanced(UINT VertexCountPerInstance, UINT InstanceCount, UINT StartVertexLocation /*= 0*/, UINT StartInstanceLocation /*= 0*/)
+void FCommandContext::PrepareDraw()
 {
 	FlushResourceBarriers();
 	m_DynamicViewDescriptorHeap.CommitGraphicsRootDescriptorTables(m_CommandList);
 	m_DynamicSamplerDescriptorHeap.CommitGraphicsRootDescriptorTables(m_CommandList);
+}
+
+void FCommandContext::DrawInstanced(UINT VertexCountPerInstance, UINT InstanceCount, UINT StartVertexLocation, UINT StartInstanceLocation)
+{
+	PrepareDraw();
 	m_CommandList->DrawInstanced(VertexCountPerInstance, InstanceCount, StartVertexLocation, StartInstanceLocation);
 }
 
 void FCommandContext::DrawIndexedInstanced(UINT IndexCountPerInstance, UINT InstanceCount, UINT StartIndexLocation, INT BaseVertexLocation, UINT StartInstanceLocation)
 {
-	FlushResourceBarriers();
-	m_DynamicViewDescriptorHeap.CommitGraphicsRootDescriptorTables(m_CommandList);
-	m_DynamicSamplerDescriptorHeap.CommitGraphicsRootDescriptorTables(m_CommandList);
+	PrepareDraw();
 	m_CommandList->DrawIndexedInstanced(IndexCountPerInstance, InstanceCount, StartIndexLocation, BaseVertexLocation, StartInstanceLocation);
+}
+
+void FCommandContext::ExecuteIndirect(ID3D12CommandSignature* Signature, UINT MaxCommandCount,
+	ID3D12Resource* Arguments, UINT64 Offset, ID3D12Resource* Count, UINT64 CountOffset)
+{
+	PrepareDraw();
+	m_CommandList->ExecuteIndirect(Signature, MaxCommandCount, Arguments, Offset, Count, CountOffset);
 }
 
 void FCommandContext::BindDescriptorHeaps()

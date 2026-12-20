@@ -20,7 +20,7 @@ public:
 	void Destroy();
 
 	// swap chain & present
-	UINT Present();
+	UINT Present(bool VSync = true);
 	FColorBuffer& GetBackBuffer();
 	D3D12_CPU_DESCRIPTOR_HANDLE GetCurrentBackBufferView();
 	D3D12_CPU_DESCRIPTOR_HANDLE GetDepthStencilHandle();

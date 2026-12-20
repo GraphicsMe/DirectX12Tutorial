@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="772" viewBox="0 0 1100 772" font-family="Segoe UI,Microsoft YaHei,sans-serif">
+<rect width="1100" height="772" rx="18" fill="#101f32"/>
+<text x="38" y="56" fill="#e9f2fc" font-size="33" font-weight="700" text-anchor="start">Forest   /   GPU culling vs. CPU culling</text>
+<text x="38" y="94" fill="#a6bfd7" font-size="21" font-weight="500" text-anchor="start">Quadro P1000    ·    i7-8850H    ·    1280 × 720    ·    Release    ·    VSync off</text>
+<text x="38" y="134" fill="#b2cfec" font-size="20" font-weight="500" text-anchor="start">Application FPS     /     Bar = all 1,920 frames     ·     Dots = 8 rounds of 240 frames</text>
+<text x="38" y="190" fill="#e9f2fc" font-size="25" font-weight="700" text-anchor="start">16,384 trees</text>
+<text x="245.0" y="190" fill="#a6bfd7" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<path d="M245.0 202v210" stroke="#314259"/>
+<text x="413.0" y="190" fill="#a6bfd7" font-size="18" font-weight="500" text-anchor="middle">200</text>
+<path d="M413.0 202v210" stroke="#314259"/>
+<text x="581.0" y="190" fill="#a6bfd7" font-size="18" font-weight="500" text-anchor="middle">400</text>
+<path d="M581.0 202v210" stroke="#314259"/>
+<text x="749.0" y="190" fill="#a6bfd7" font-size="18" font-weight="500" text-anchor="middle">600</text>
+<path d="M749.0 202v210" stroke="#314259"/>
+<text x="917.0" y="190" fill="#a6bfd7" font-size="18" font-weight="500" text-anchor="middle">800</text>
+<path d="M917.0 202v210" stroke="#314259"/>
+<text x="1054" y="190" fill="#a6bfd7" font-size="19" font-weight="600" text-anchor="end">FPS</text>
+<text x="38" y="240" fill="#82bcff" font-size="22" font-weight="600" text-anchor="start">CPU direct</text>
+<rect x="245" y="221" width="577.5" height="24" rx="4" fill="#82bcff" opacity=".65"/>
+<circle cx="840.0" cy="228" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="814.4" cy="238" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="837.5" cy="228" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="832.8" cy="238" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="832.1" cy="228" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="776.8" cy="238" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="834.6" cy="228" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="817.5" cy="238" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<text x="1054" y="241" fill="#82bcff" font-size="24" font-weight="700" text-anchor="end">687.5</text>
+<text x="38" y="294" fill="#82bcff" font-size="22" font-weight="600" text-anchor="start">CPU indirect</text>
+<rect x="245" y="275" width="565.1519999999999" height="24" rx="4" fill="#82bcff" opacity=".65"/>
+<circle cx="797.4" cy="282" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="836.1" cy="292" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="678.6" cy="282" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="848.7" cy="292" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="864.7" cy="282" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="848.8" cy="292" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="834.1" cy="282" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="825.6" cy="292" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<text x="1054" y="295" fill="#82bcff" font-size="24" font-weight="700" text-anchor="end">672.8</text>
+<text x="38" y="348" fill="#50e5c0" font-size="22" font-weight="600" text-anchor="start">GPU culling</text>
+<rect x="245" y="329" width="556.668" height="24" rx="4" fill="#50e5c0" opacity=".65"/>
+<circle cx="819.1" cy="336" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="852.6" cy="346" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="843.5" cy="336" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="844.1" cy="346" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="838.1" cy="336" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="850.6" cy="346" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="635.0" cy="336" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="819.1" cy="346" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<text x="1054" y="349" fill="#50e5c0" font-size="24" font-weight="700" text-anchor="end">662.7</text>
+<text x="38" y="402" fill="#a3afc3" font-size="22" font-weight="600" text-anchor="start">GPU culling off</text>
+<rect x="245" y="383" width="495.936" height="24" rx="4" fill="#a3afc3" opacity=".65"/>
+<circle cx="769.2" cy="390" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="734.4" cy="400" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="759.9" cy="390" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="752.9" cy="400" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="745.1" cy="390" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="690.5" cy="400" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="727.9" cy="390" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="756.6" cy="400" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<text x="1054" y="403" fill="#a3afc3" font-size="24" font-weight="700" text-anchor="end">590.4</text>
+<text x="38" y="470" fill="#e9f2fc" font-size="25" font-weight="700" text-anchor="start">65,536 trees</text>
+<text x="245.0" y="470" fill="#a6bfd7" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<path d="M245.0 482v210" stroke="#314259"/>
+<text x="413.0" y="470" fill="#a6bfd7" font-size="18" font-weight="500" text-anchor="middle">200</text>
+<path d="M413.0 482v210" stroke="#314259"/>
+<text x="581.0" y="470" fill="#a6bfd7" font-size="18" font-weight="500" text-anchor="middle">400</text>
+<path d="M581.0 482v210" stroke="#314259"/>
+<text x="749.0" y="470" fill="#a6bfd7" font-size="18" font-weight="500" text-anchor="middle">600</text>
+<path d="M749.0 482v210" stroke="#314259"/>
+<text x="917.0" y="470" fill="#a6bfd7" font-size="18" font-weight="500" text-anchor="middle">800</text>
+<path d="M917.0 482v210" stroke="#314259"/>
+<text x="1054" y="470" fill="#a6bfd7" font-size="19" font-weight="600" text-anchor="end">FPS</text>
+<text x="38" y="520" fill="#82bcff" font-size="22" font-weight="600" text-anchor="start">CPU direct</text>
+<rect x="245" y="501" width="500.556" height="24" rx="4" fill="#82bcff" opacity=".65"/>
+<circle cx="728.6" cy="508" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="758.1" cy="518" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="765.5" cy="508" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="767.2" cy="518" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="780.2" cy="508" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="689.1" cy="518" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="789.0" cy="508" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="705.9" cy="518" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<text x="1054" y="521" fill="#82bcff" font-size="24" font-weight="700" text-anchor="end">595.9</text>
+<text x="38" y="574" fill="#82bcff" font-size="22" font-weight="600" text-anchor="start">CPU indirect</text>
+<rect x="245" y="555" width="470.148" height="24" rx="4" fill="#82bcff" opacity=".65"/>
+<circle cx="754.0" cy="562" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="705.6" cy="572" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="776.8" cy="562" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="771.8" cy="572" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="762.1" cy="562" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="725.8" cy="572" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="778.7" cy="562" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="556.1" cy="572" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<text x="1054" y="575" fill="#82bcff" font-size="24" font-weight="700" text-anchor="end">559.7</text>
+<text x="38" y="628" fill="#50e5c0" font-size="22" font-weight="600" text-anchor="start">GPU culling</text>
+<rect x="245" y="609" width="562.632" height="24" rx="4" fill="#50e5c0" opacity=".65"/>
+<circle cx="845.0" cy="616" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="853.6" cy="626" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="695.5" cy="616" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="836.3" cy="626" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="838.6" cy="616" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="768.1" cy="626" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="822.6" cy="616" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="843.2" cy="626" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<text x="1054" y="629" fill="#50e5c0" font-size="24" font-weight="700" text-anchor="end">669.8</text>
+<text x="38" y="682" fill="#a3afc3" font-size="22" font-weight="600" text-anchor="start">GPU culling off</text>
+<rect x="245" y="663" width="200.92799999999997" height="24" rx="4" fill="#a3afc3" opacity=".65"/>
+<circle cx="445.8" cy="670" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="445.8" cy="680" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="445.9" cy="670" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="446.3" cy="680" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="445.3" cy="670" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="445.4" cy="680" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="446.7" cy="670" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<circle cx="446.3" cy="680" r="4.5" stroke="#13263e" stroke-width="1.6" fill="white"/>
+<text x="1054" y="683" fill="#a3afc3" font-size="24" font-weight="700" text-anchor="end">239.2</text>
+<text x="38" y="748" fill="#a6bfd7" font-size="19" font-weight="500" text-anchor="start">With culling: 598 instances per draw. Without culling: all candidates, still using GPU compaction.</text>
+</svg>

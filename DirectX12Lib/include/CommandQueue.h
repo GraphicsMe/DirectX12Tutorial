@@ -39,7 +39,6 @@ private:
 		ID3D12CommandAllocator* CommandAllocator;
     };
  
-    using CommandListQueue = std::queue< ComPtr<ID3D12GraphicsCommandList> >;
  
 	D3D12_COMMAND_LIST_TYPE		m_CommandListType;
 	ID3D12Device*				m_d3d12Device;
@@ -52,6 +51,5 @@ private:
 	std::queue< CommandAllocatorEntry>		m_ReadyAllocators;
 	std::vector<ID3D12CommandAllocator*>	m_AllocatorPool;
 
-	CommandListQueue			m_CommandListQueue;
 };
 

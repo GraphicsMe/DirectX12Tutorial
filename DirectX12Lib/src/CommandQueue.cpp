@@ -31,6 +31,8 @@ void FCommandQueue::Create(ID3D12Device* Device)
 	Desc.NodeMask = 0;
 
 	ThrowIfFailed(m_d3d12Device->CreateCommandQueue(&Desc, IID_PPV_ARGS(&m_d3d12CommandQueue)));
+	m_d3d12CommandQueue->SetName(m_CommandListType == D3D12_COMMAND_LIST_TYPE_COMPUTE ? L"Compute" :
+		m_CommandListType == D3D12_COMMAND_LIST_TYPE_DIRECT ? L"Graphics" : L"Copy");
 	ThrowIfFailed(m_d3d12Device->CreateFence(0, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(&m_d3d12Fence)));
 
 	m_FenceEvent = ::CreateEvent(NULL, FALSE, FALSE, NULL);
@@ -68,9 +70,6 @@ uint64_t FCommandQueue::ExecuteCommandList(ComPtr<ID3D12GraphicsCommandList> com
 	m_d3d12CommandQueue->ExecuteCommandLists(1, ppCommandLists);
 	uint64_t fenceValue = Signal();
 
-	//can be reused the next time the GetCommandList method is called.
-	m_CommandListQueue.push(commandList);
-
 	return fenceValue;
 }
 
@@ -103,7 +102,7 @@ void FCommandQueue::WaitForFenceValue(uint64_t FenceValue)
 void FCommandQueue::StallForFence(uint64_t FenceValue)
 {
 	FCommandQueue& Producer = g_CommandListManager.GetQueue((D3D12_COMMAND_LIST_TYPE)(FenceValue >> 56));
-	m_d3d12CommandQueue->Wait(Producer.m_d3d12Fence.Get(), Producer.m_NextFenceValue-1);
+	ThrowIfFailed(m_d3d12CommandQueue->Wait(Producer.m_d3d12Fence.Get(), FenceValue));
 }
 
 void FCommandQueue::StallForProducer(FCommandQueue& Producer)

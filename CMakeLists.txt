@@ -19,6 +19,14 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 add_subdirectory(DirectX12Lib)
 # add_subdirectory(Supplement)
 add_subdirectory(ThirdParty)
+add_subdirectory(GPUDriven/01-FrustumCulling)
+
+# DirectXTex sets its own output directories inside the source tree.
+set_target_properties(DirectXTex PROPERTIES ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}")
+set_target_properties(texassemble texconv texdiag PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
+if(MSVC)
+	target_compile_options(DirectX12Lib PRIVATE /MP4)
+endif()
 
 add_executable(Tutorial01 Tutorial01/tutorial1.cpp)
 target_link_libraries(Tutorial01 LINK_PUBLIC DirectX12Lib)
@@ -96,4 +104,5 @@ set_target_properties(
 	TutorialLTC
 	PROPERTIES
 		FOLDER Tutorials
+		VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}/GPUDriven"
 )

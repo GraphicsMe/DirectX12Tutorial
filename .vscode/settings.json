@@ -1,0 +1,7 @@
+{
+    "cmake.useCMakePresets": "always",
+    "cmake.configureOnOpen": true,
+    "cmake.buildBeforeRun": true,
+    "cmake.debugConfig": { "cwd": "${workspaceFolder}/GPUDriven" },
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools"
+}

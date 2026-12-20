@@ -197,7 +197,7 @@ private:
 	void ScatteringPassCS(FCommandContext& GfxContext)
 	{
 		GfxContext.TransitionResource(m_ScatteringBuffer, D3D12_RESOURCE_STATE_UNORDERED_ACCESS, true);
-		g_CommandListManager.GetComputeQueue().WaitForFenceValue(GfxContext.Flush());
+		g_CommandListManager.GetComputeQueue().StallForFence(GfxContext.Flush());
 
 		FComputeContext& CommandContext = FComputeContext::Begin(L"Compute Queue");
 

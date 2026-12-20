@@ -8,7 +8,12 @@ public:
 	FGpuBuffer();
 	virtual ~FGpuBuffer() { Destroy(); }
 
-	void Create(const std::wstring& Name, uint32_t NumElements, uint32_t ElementSize, const void* InitData = nullptr);
+	enum class View { None, Structured, Raw };
+	void Create(const std::wstring& Name, uint32_t NumElements, uint32_t ElementSize,
+		const void* InitData = nullptr, View Type = View::None, bool AllowUAV = false);
+
+	D3D12_CPU_DESCRIPTOR_HANDLE GetSRV() const { return m_SRV; }
+	D3D12_CPU_DESCRIPTOR_HANDLE GetUAV() const { return m_UAV; }
 
 	D3D12_VERTEX_BUFFER_VIEW VertexBufferView(size_t Offset, uint32_t Size, uint32_t Stride) const;
 	D3D12_VERTEX_BUFFER_VIEW VertexBufferView(size_t BaseVertexIndex = 0) const
