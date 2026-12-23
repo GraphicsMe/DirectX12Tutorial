@@ -1,0 +1,41 @@
+***Adapter: Intel(R) UHD Graphics 630: 0.125G
+***Adapter: NVIDIA Quadro P1000: 3.91016G
+frame=1 layout=fixed scene=0 N=8 distance=18 visible=3 L0=2@0 1 6 L1=1@8 4 L2=0@16 indices=363 PASS
+frame=2 layout=fixed scene=1 N=8 distance=18 visible=3 L0=1@0 1 L1=1@8 6 L2=1@16 4 indices=267 PASS
+frame=3 layout=fixed scene=0 N=8 distance=18 visible=3 L0=2@0 1 6 L1=1@8 4 L2=0@16 indices=363 PASS
+frame=4 layout=fixed scene=3 N=8 distance=18 visible=0 L0=0@0 L1=0@8 L2=0@16 indices=0 PASS
+frame=5 layout=fixed scene=2 N=8 distance=65 visible=8 L0=0@0 L1=0@8 L2=8@16 0 1 2 3 4 5 6 7 indices=384 PASS
+frame=6 layout=fixed scene=0 N=8 distance=18 visible=8 L0=8@0 0 1 2 3 4 5 6 7 L1=0@8 L2=0@16 indices=1152 PASS
+frame=7 layout=fixed scene=0 N=8 distance=18 visible=8 L0=0@0 L1=8@8 0 1 2 3 4 5 6 7 L2=0@16 indices=600 PASS
+frame=8 layout=fixed scene=0 N=8 distance=18 visible=8 L0=0@0 L1=0@8 L2=8@16 0 1 2 3 4 5 6 7 indices=384 PASS
+frame=9 layout=fixed scene=4 N=1 distance=256 visible=1 L0=1@0 L1=0@1 L2=0@2 indices=144 PASS
+frame=10 layout=fixed scene=4 N=65 distance=256 visible=65 L0=46@0 L1=19@65 L2=0@130 indices=8049 PASS
+frame=11 layout=fixed scene=4 N=16384 distance=85 visible=598 L0=132@0 L1=393@16384 L2=73@32768 indices=51987 PASS
+frame=12 layout=fixed scene=4 N=65536 distance=256 visible=5033 L0=132@0 L1=609@65536 L2=4292@131072 indices=270699 PASS
+frame=13 layout=fixed scene=4 N=1000000 distance=256 visible=5033 L0=132@0 L1=609@1000000 L2=4292@2000000 indices=270699 PASS
+frame=14 layout=fixed scene=4 N=1000000 distance=256 visible=5033 L0=132@0 L1=609@1000000 L2=4292@2000000 indices=270699 PASS
+frame=15 layout=fixed scene=1 N=8 distance=18 visible=3 L0=1@0 1 L1=0@8 L2=2@16 4 6 indices=240 PASS
+frame=16 layout=fixed scene=0 N=8 distance=18 visible=8 L0=5@0 0 1 2 3 5 L1=2@8 4 6 L2=1@16 7 indices=918 PASS
+frame=17 layout=fixed scene=0 N=8 distance=18 visible=8 L0=2@0 3 5 L1=3@8 0 1 2 L2=3@16 4 6 7 indices=657 PASS
+frame=18 layout=fixed scene=0 N=8 distance=18 visible=8 L0=2@0 3 5 L1=3@8 1 2 6 L2=3@16 0 4 7 indices=657 PASS
+frame=19 layout=fixed scene=4 N=1000000 distance=256 visible=5033 L0=5033@0 L1=0@1000000 L2=0@2000000 indices=724752 PASS
+frame=20 layout=compact scene=0 N=8 distance=18 visible=3 L0=2@0 1 6 L1=1@2 4 L2=0@3 indices=363 PASS
+frame=21 layout=compact scene=1 N=8 distance=18 visible=3 L0=1@0 1 L1=1@1 6 L2=1@2 4 indices=267 PASS
+frame=22 layout=compact scene=0 N=8 distance=18 visible=3 L0=2@0 1 6 L1=1@2 4 L2=0@3 indices=363 PASS
+frame=23 layout=compact scene=3 N=8 distance=18 visible=0 L0=0@0 L1=0@0 L2=0@0 indices=0 PASS
+frame=24 layout=compact scene=2 N=8 distance=65 visible=8 L0=0@0 L1=0@0 L2=8@0 0 1 2 3 4 5 6 7 indices=384 PASS
+frame=25 layout=compact scene=0 N=8 distance=18 visible=8 L0=8@0 0 1 2 3 4 5 6 7 L1=0@8 L2=0@8 indices=1152 PASS
+frame=26 layout=compact scene=0 N=8 distance=18 visible=8 L0=0@0 L1=8@0 0 1 2 3 4 5 6 7 L2=0@8 indices=600 PASS
+frame=27 layout=compact scene=0 N=8 distance=18 visible=8 L0=0@0 L1=0@0 L2=8@0 0 1 2 3 4 5 6 7 indices=384 PASS
+frame=28 layout=compact scene=4 N=1 distance=256 visible=1 L0=1@0 L1=0@1 L2=0@1 indices=144 PASS
+frame=29 layout=compact scene=4 N=65 distance=256 visible=65 L0=46@0 L1=19@46 L2=0@65 indices=8049 PASS
+frame=30 layout=compact scene=4 N=16384 distance=85 visible=598 L0=132@0 L1=393@132 L2=73@525 indices=51987 PASS
+frame=31 layout=compact scene=4 N=65536 distance=256 visible=5033 L0=132@0 L1=609@132 L2=4292@741 indices=270699 PASS
+frame=32 layout=compact scene=4 N=1000000 distance=256 visible=5033 L0=132@0 L1=609@132 L2=4292@741 indices=270699 PASS
+frame=33 layout=compact scene=4 N=1000000 distance=256 visible=5033 L0=132@0 L1=609@132 L2=4292@741 indices=270699 PASS
+frame=34 layout=compact scene=1 N=8 distance=18 visible=3 L0=1@0 1 L1=0@1 L2=2@1 4 6 indices=240 PASS
+frame=35 layout=compact scene=0 N=8 distance=18 visible=8 L0=5@0 0 1 2 3 5 L1=2@5 4 6 L2=1@7 7 indices=918 PASS
+frame=36 layout=compact scene=0 N=8 distance=18 visible=8 L0=2@0 3 5 L1=3@2 0 1 2 L2=3@5 4 6 7 indices=657 PASS
+frame=37 layout=compact scene=0 N=8 distance=18 visible=8 L0=2@0 3 5 L1=3@2 1 2 6 L2=3@5 0 4 7 indices=657 PASS
+frame=38 layout=compact scene=4 N=1000000 distance=256 visible=5033 L0=5033@0 L1=0@5033 L2=0@5033 indices=724752 PASS
+checked=38 PASS

@@ -20,6 +20,7 @@ add_subdirectory(DirectX12Lib)
 # add_subdirectory(Supplement)
 add_subdirectory(ThirdParty)
 add_subdirectory(GPUDriven/01-FrustumCulling)
+add_subdirectory(GPUDriven/02-LODBatching)
 
 # DirectXTex sets its own output directories inside the source tree.
 set_target_properties(DirectXTex PROPERTIES ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_ARCHIVE_OUTPUT_DIRECTORY}")
