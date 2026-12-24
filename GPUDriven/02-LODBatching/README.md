@@ -53,7 +53,10 @@ VS Code 中选根目录和 CMake 目标 `GPUDriven02`。程序会切换到编译
 
 1. [Scene.cpp](Scene.cpp) 的 `BuildTrees` 把三档几何合到同一套顶点和索引缓冲区。每档有 144、75、48 个索引，起点为 0、144、219。用全局顶点索引，三组共享材质、PSO 和资源绑定。
 2. [CullingCS.hlsl](Shaders/CullingCS.hlsl) 的 `SelectLOD` 先检查包围球，再用 `半径 × 视口高度 / (球心前向深度 × tan(垂直视角 / 2))` 估算屏幕直径。碰到近面时优先 LOD 0。A/B 机位阈值为演示所用的 344 / 238 px，森林为 96 / 40 px。达到高阈值选 0，达到中阈值选 1，其余选 2。每棵树只入一组，没有渐变或滞回。
-3. [LODBatching.cpp](LODBatching.cpp) 的 `PrepareInstances` 每帧重置命令模板。Fixed 给每组预留 N 项。Compact 用 Count 保留每个候选的组号和原子加返回的组内序号，剔除项写无效标记。Prefix 用一个线程对三个计数求独占前缀和，[Scatter.hlsl](Shaders/Scatter.hlsl) 据此回填。Count 和 Prefix 之间有 UAV 屏障，后续按读取用途切换资源状态。
+3. [LODBatching.cpp](LODBatching.cpp) 的 `PrepareInstances` 每帧重置命令。Fixed 一次 Dispatch 给每组预留 N 项，计算好组内序号就能直接写入。Compact 使用两次 Dispatch。
+   - **Count** 为每个可见实例选择 LOD，通过原子加更新对应的 `InstanceCount`，把 LOD 和旧计数（组内序号）打包到 `Tickets[id]`。剔除项写无效标记。
+   - **[Scatter](Shaders/Scatter.hlsl)** 中的可见线程从最终计数自行算起点。LOD 0、1、2 分别从 0、c0、c0 + c1 开始，再加组内序号写入可见列表。0 号线程在检查无效标记前把三个起点写回间接命令，供后续绘制读取。即使 0 号树被剔除，这一步仍会执行。
+   - 两次 Dispatch 之间给命令缓冲区插入 UAV 屏障，并将 Tickets 转到计算着色器可读状态。Scatter 绑定 Tickets（t0）、命令（u0）和可见列表（u1）。命令缓冲区只读计数（字节偏移 12、40），只写起点（0、28、56），线程间无需等待 0 号线程。布局常量见 [BatchLayout.hlsli](Shaders/BatchLayout.hlsli)。
 4. `BuildPipelines` 创建的签名先写两个根常量，再执行 `DRAW_INDEXED`。每条 28 字节，`InstanceCount` 的三个字节地址为 12、40、68。`DrawScene` 固定执行三条命令，空组的实例数为 0。[Instancing.hlsl](Shaders/Instancing.hlsl) 用 `BatchOffset + SV_InstanceID` 查 ID，再读取实例数据。
 
 百万容量下，固定布局需要 12 MB 的 ID 表，紧凑布局需要 4 MB 的 ID 表和 4 MB 的临时表。为支持实时切换，示例常驻 12 MB 的共享 ID 表和 4 MB 的临时表，切换布局不会释放显存。以上用十进制 MB，未计实例表、测试和其他资源。
@@ -67,7 +70,7 @@ VS Code 中选根目录和 CMake 目标 `GPUDriven02`。程序会切换到编译
 
 成功时退出码为 0，末行 `checked=38 PASS`。[Validation.cpp](Validation.cpp) 在测试模式逐帧等待 fence，独立计算 CPU 参考结果，按集合核对 GPU 输出。检查重置和最终命令、每个有效槽的场景 ID、模型、LOD 和位置。测试专用 TraceVS 使用帧号识别旧记录。覆盖 A/B 切换、空组、所有实例进入同一组、65 个候选、百万场景、冻结相机、阈值相等和同深度不同半径。[本机 Release 日志](Result/verified.txt)
 
-PIX 2104.20 的 `--command-line` 可将多个开关合并成逗号分隔的一个参数，例如 `--command-line=--camera-b,--compact,--colors,--clean`。对照 [A 机位事件](Result/afixed.csv) 和 [B 机位事件](Result/bcompact.csv)，展开一次 ExecuteIndirect。A 的三条 Draw 输入索引数为 288 / 75 / 0，B 为 144 / 75 / 48。森林另有 [强制 LOD 0](Result/forest-lod0.csv)、[固定布局](Result/forest-fixed.csv) 和 [紧凑布局](Result/forest-compact.csv)。事件表看 IA Vertices，VS Invocations 是另一项计数。
+PIX 2104.20 的 `--command-line` 可将多个开关合并成逗号分隔的一个参数，例如 `--command-line=--camera-b,--compact,--colors,--clean`。对照 [A 机位事件](Result/afixed.csv) 和 [B 机位事件](Result/bcompact.csv)，展开一次 ExecuteIndirect。A 的三个 Draw 输入索引数为 288 / 75 / 0，B 为 144 / 75 / 48。森林另有 [强制 LOD 0](Result/forest-lod0.csv)、[固定布局](Result/forest-fixed.csv) 和 [紧凑布局](Result/forest-compact.csv)。事件表中 Fixed 有 1 个 Dispatch，Compact 有 2 个。百万场景 Compact 的两次 CS Invocations 各为 1,000,000。输入索引看 IA Vertices，VS Invocations 是另一项计数。
 
 ## 复现计时
 
@@ -82,11 +85,13 @@ python .\GPUDriven\02-LODBatching\summarize.py .\samples02.csv
 
 | 候选数 / 视距 | 模式 | GPU 准备 | GPU 画树 | 平均帧间隔 |
 | --- | --- | ---: | ---: | ---: |
-| 16,384 / 85 | lod0 | 0.0193 | 0.1995 | 1.5239 |
-| 16,384 / 85 | fixed | 0.0193 | 0.1724 | 1.5414 |
-| 16,384 / 85 | compact | 0.0244 | 0.1722 | 1.5609 |
-| 1,000,000 / 256 | lod0 | 0.5833 | 0.7141 | 1.8717 |
-| 1,000,000 / 256 | fixed | 0.5736 | 0.3778 | 1.7722 |
-| 1,000,000 / 256 | compact | 0.7336 | 0.3759 | 1.7778 |
+| 16,384 / 85 | lod0 | 0.0196 | 0.1993 | 1.5253 |
+| 16,384 / 85 | fixed | 0.0195 | 0.1723 | 1.4811 |
+| 16,384 / 85 | compact | 0.0234 | 0.1721 | 1.4862 |
+| 1,000,000 / 256 | lod0 | 0.5900 | 0.7112 | 1.9681 |
+| 1,000,000 / 256 | fixed | 0.5756 | 0.3795 | 1.9107 |
+| 1,000,000 / 256 | compact | 0.7740 | 0.3609 | 1.9732 |
 
-百万场景通过视锥测试的 5,033 棵树分为 132、609、4,292 棵，树木输入索引从 724,752 减少到 270,699。自动选档改变了模型轮廓。相同自动档位下，固定与紧凑布局在 A、B 和百万场景三个机位的清洁截图 RGB 差异均为 0 像素。紧凑布局多两次 Dispatch，还需再遍历候选临时表。本次百万场景两种布局的平均帧间隔接近，逐轮有波动，不能据此判断稳定的帧率排名。GPU 准备和画树都是 GPU 时间戳区间，整帧间隔还包含其他工作和等待。
+百万场景通过视锥测试的 5,033 棵树分为 132、609、4,292 棵，树木输入索引从 724,752 减少到 270,699。相同自动档位下，固定与紧凑布局在 A、B 和百万场景三个机位的清洁截图 RGB 差异均为 0 像素。
+
+百万场景中，Compact 多一次 Dispatch，Count 和 Scatter 分别写入、读取 100 万个临时记录。六轮中每轮的 GPU 准备时间都高于 Fixed 自动档，平均多约 0.20 ms。两种自动档的平均帧间隔相差约 0.06 ms，最后两轮波动明显，不能据此断言帧率排名。GPU 准备和画树均用 GPU 时间戳计时，整帧间隔还包含其他工作和等待。

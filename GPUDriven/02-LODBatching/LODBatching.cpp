@@ -22,8 +22,8 @@ void LODBatching::BuildPipelines()
 	computeRoot.Finalize(L"Frustum culling");
 	scatterRoot.Reset(3, 0);
 	scatterRoot[0].InitAsConstants(0, 1);
-	scatterRoot[1].InitAsDescriptorRange(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 0, 2);
-	scatterRoot[2].InitAsDescriptorRange(D3D12_DESCRIPTOR_RANGE_TYPE_UAV, 0, 1);
+	scatterRoot[1].InitAsDescriptorRange(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 0, 1);
+	scatterRoot[2].InitAsDescriptorRange(D3D12_DESCRIPTOR_RANGE_TYPE_UAV, 0, 2);
 	scatterRoot.Finalize(L"Scatter by LOD");
 	auto build = [&](FComputePipelineState& pso, const char* entry, bool scatter = false)
 	{
@@ -35,7 +35,6 @@ void LODBatching::BuildPipelines()
 	};
 	build(fixedPSO, "Fixed");
 	build(countPSO, "Count");
-	build(prefixPSO, "Prefix");
 	build(scatterPSO, "Scatter", true);
 
 	graphicsRoot.Reset(test ? 4 : 3, 0);
@@ -131,22 +130,18 @@ void LODBatching::PrepareInstances(FCommandContext& ctx)
 
 	if (layout == Compact)
 	{
-		// The command buffer stays in UAV state between Count and Prefix.
+		// Scatter reads the final counts and writes disjoint batchOffset fields in the same UAV.
 		cs.FlushResourceBarriers();
 		auto barrier = CD3DX12_RESOURCE_BARRIER::UAV(indirectArgs.GetResource());
 		cs.GetCommandList()->ResourceBarrier(1, &barrier);
-		cs.SetPipelineState(prefixPSO);
-		cs.Dispatch(1, 1, 1);
-
-		cs.TransitionResource(indirectArgs, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
 		cs.TransitionResource(tickets, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);
 		cs.TransitionResource(visibleIDs, D3D12_RESOURCE_STATE_UNORDERED_ACCESS);
 		cs.SetRootSignature(scatterRoot);
 		cs.SetPipelineState(scatterPSO);
 		cs.GetCommandList()->SetComputeRoot32BitConstant(0, n, 0);
-		D3D12_CPU_DESCRIPTOR_HANDLE inputs[] = { indirectArgs.GetSRV(), tickets.GetSRV() };
-		cs.SetDynamicDescriptors(1, 0, 2, inputs);
-		cs.SetDynamicDescriptor(2, 0, visibleIDs.GetUAV());
+		cs.SetDynamicDescriptor(1, 0, tickets.GetSRV());
+		D3D12_CPU_DESCRIPTOR_HANDLE scatterOutputs[] = { indirectArgs.GetUAV(), visibleIDs.GetUAV() };
+		cs.SetDynamicDescriptors(2, 0, 2, scatterOutputs);
 		cs.Dispatch((n + 63) / 64, 1, 1);
 	}
 	ctx.TransitionResource(visibleIDs, D3D12_RESOURCE_STATE_NON_PIXEL_SHADER_RESOURCE);

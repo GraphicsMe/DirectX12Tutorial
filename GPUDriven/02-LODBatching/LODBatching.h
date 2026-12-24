@@ -84,7 +84,7 @@ private:
 	FGpuBuffer tickets, trace;
 	FRootSignature graphicsRoot, computeRoot, scatterRoot;
 	FGraphicsPipelineState treePSO, skyPSO;
-	FComputePipelineState fixedPSO, countPSO, prefixPSO, scatterPSO;
+	FComputePipelineState fixedPSO, countPSO, scatterPSO;
 	ComPtr<ID3D12CommandSignature> signature;
 	std::vector<InstanceData> trees, woods;
 	const std::vector<InstanceData>& Data() const { return scene == Forest ? woods : trees; }

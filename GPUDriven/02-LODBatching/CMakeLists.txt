@@ -1,4 +1,4 @@
-set(shaders Shaders/Common.hlsli Shaders/CullingCS.hlsl Shaders/Scatter.hlsl Shaders/Instancing.hlsl)
+set(shaders Shaders/BatchLayout.hlsli Shaders/Common.hlsli Shaders/CullingCS.hlsl Shaders/Scatter.hlsl Shaders/Instancing.hlsl)
 set_source_files_properties(${shaders} PROPERTIES VS_TOOL_OVERRIDE "None" HEADER_FILE_ONLY TRUE)
 add_executable(GPUDriven02 Main.cpp LODBatching.cpp LODBatching.h Validation.cpp Scene.cpp FrameProfiler.cpp FrameProfiler.h ${shaders})
 target_link_libraries(GPUDriven02 PRIVATE DirectX12Lib)

@@ -350,7 +350,7 @@ void LODBatching::FullPanel()
 				forestDistance = int(roundf(distance));
 		}
 	}
-	ImGui::Combo("Layout", &layout, "Fixed ranges\0Compact (prefix sum)\0");
+	ImGui::Combo("Layout", &layout, "Fixed ranges\0Compact (2 passes)\0");
 	ImGui::Combo("LOD", &forced, "LOD 0 only\0LOD 1 only\0LOD 2 only\0Automatic\0");
 	if (forced == 3)
 	{

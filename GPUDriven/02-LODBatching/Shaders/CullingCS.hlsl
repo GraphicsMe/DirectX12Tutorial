@@ -1,4 +1,5 @@
 #include "Common.hlsli"
+#include "BatchLayout.hlsli"
 
 cbuffer Culling : register(b0)
 {
@@ -14,10 +15,6 @@ cbuffer Culling : register(b0)
 
 RWByteAddressBuffer IndirectArgs : register(u0);
 RWStructuredBuffer<uint> Output : register(u1);
-
-static const uint Stride = 28;     // batchOffset, lod, DRAW_INDEXED
-static const uint CountByte = 12;
-static const uint Invalid = 0xffffffff;
 
 uint SelectLOD(float4 sphere)
 {
@@ -65,15 +62,4 @@ void Count(uint3 tid : SV_DispatchThreadID)
     if (lod != Invalid)
         ticket = (lod << 30) | Reserve(lod);
     Output[id] = ticket; // overwrite last frame's tickets even for culled IDs
-}
-
-// Three bins only. The last count determines the end, not a start offset.
-[numthreads(1, 1, 1)]
-void Prefix()
-{
-    uint c0 = IndirectArgs.Load(CountByte);
-    uint c1 = IndirectArgs.Load(Stride + CountByte);
-    IndirectArgs.Store(0, 0);
-    IndirectArgs.Store(Stride, c0);
-    IndirectArgs.Store(Stride * 2, c0 + c1);
 }
